@@ -9,7 +9,7 @@ pub struct Race {
 impl Race {
     // 생성자 역할을 하는 연관 함수 (일반적으로 new를 사용)
     pub fn new() -> Self {
-        return Race {
+        Race { // return 키워드를 생략하고 마지막에 세미콜론을 없애서 암묵적으로 반환합니다.
             cars: Vec::new(),
             finish: false
         }
@@ -49,6 +49,9 @@ impl Race {
             .collect();
 
         println!("최종 우승자 : {}", winners.join(", "));
+        
+        // 경주가 끝났으므로 finish 상태를 변경해주면 논리적으로 더 완벽합니다.
+        self.finish = true;
     }
 
     fn drive_all_cars(&mut self) {

@@ -17,8 +17,10 @@ impl Car {
         let mut rng = rand::rng();
         if rng.random_bool(0.5) {
             self.distance += 1;
-            println!("{} is moving", self.name)
-        }else { println!("{} is stopped", self.name)}
+            println!("{} is moving", self.name); // 세미콜론 추가
+        } else {
+            println!("{} is stopped", self.name); // 줄바꿈 및 세미콜론 추가
+        }
 
         println!("{} is moved distance = {}", self.name, self.distance);
     }
